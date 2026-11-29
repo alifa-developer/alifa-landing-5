@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import NavContent from "@/components/layout/navbar/NavContent";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
+import ScrollToTopButton from "@/components/layout/footer/ScrollToTopButton";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { supportBoardScriptSrc } from "@/lib/supportBoard";
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body className={alibaba.className}>
         <Toaster richColors position="top-right" />
         <NextTopLoader color="#FF6500" showSpinner={false} />
+        <ScrollToTopButton />
         <NavContent />
         <main>{children}</main>
         <Footer />

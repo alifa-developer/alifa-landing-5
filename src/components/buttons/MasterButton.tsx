@@ -52,9 +52,9 @@ const MasterButton: React.FC<MasterButtonProps> = ({
     "flex justify-center items-center font-medium text-nowrap group",
     {
       // SIZE
-      "rounded-lg h-[42px] lg:h-[48px] px-3 lg:px-4 text-btn-default-mb md:text-btn-default-tb lg:text-btn-default":
+      "rounded-lg h-10 lg:h-[50px] px-3 lg:px-4 text-btn-default-mb md:text-btn-default-tb lg:text-btn-default":
         size === "md",
-      "rounded-lg py-[10px] px-3 md:px-4 text-btn-small-mb md:text-btn-small-tb lg:text-btn-small":
+      "rounded-lg py-2 px-3 md:px-4 text-btn-small-mb md:text-btn-small-tb lg:text-btn-small":
         size === "sm",
 
       // BORDERED
@@ -89,7 +89,7 @@ const MasterButton: React.FC<MasterButtonProps> = ({
   );
 
   const content = (
-    <span className="flex items-center gap-2">
+    <span className="flex justify-center items-center gap-2">
       {(pending || loading) && (
         <Oval
           height={20}
@@ -113,7 +113,14 @@ const MasterButton: React.FC<MasterButtonProps> = ({
         />
       )}
 
-      <span className="truncate">{text}</span>
+      <span
+        className={classNames("truncate", {
+          "h-4 lg:h-5": size === "md",
+          "h-3 md:h-4 lg:h-5": size !== "md",
+        })}
+      >
+        {text}
+      </span>
 
       {suffixIcon && (
         <>
@@ -142,7 +149,14 @@ const MasterButton: React.FC<MasterButtonProps> = ({
   );
   if (href) {
     return (
-      <Link href={href} target={target} className={commonClasses}>
+      <Link
+        href={href}
+        target={target}
+        className={commonClasses}
+        onClick={(e) => {
+          if (onClick) onClick();
+        }}
+      >
         {content}
       </Link>
     );

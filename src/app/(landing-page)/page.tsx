@@ -20,17 +20,21 @@ const seoUri = `/api/v1/content/landing-page-seo/clone?domain=${config.domain}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await get<SEO>(seoUri);
+  // No SEO saved for this domain: show the main landing page's title and description (page stays noindex).
+  const main = seo?.title ? null : await get<SEO>("/api/v1/content/landing-page-seo");
+  const title = seo?.title || (main?.title ? `${main.title} | Alifa Education Services` : "Alifa Education Services");
+  const description = seo?.description || main?.description || "";
 
   return {
-    title: seo?.title||"",
-    description: seo?.description||"",
+    title,
+    description,
     alternates: {
       canonical: seo?.canonical||"",
     },
     robots: seo?.indexable ? "index, follow" : "noindex, nofollow",
     openGraph: {
-      title: seo?.title||"",
-      description: seo?.description||"",
+      title,
+      description,
       url: seo?.canonical||"",
     },
   };

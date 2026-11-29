@@ -4,10 +4,9 @@ import {
   ModalBody,
   ModalContent,
   ModalHeader,
-  Tooltip,
 } from "@nextui-org/react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 type SocialMediaItem = {
   type: string;
@@ -21,19 +20,10 @@ export const AboutUsIcons = () => {
     null
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const handleMouseEnter = (media: SocialMediaItem) => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  const handleMediaClick = (media: SocialMediaItem) => {
     setHoveredMedia(media);
     setIsModalOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setIsModalOpen(false);
-      setHoveredMedia(null);
-    }, 1000); 
   };
 
   const socialMedia: SocialMediaItem[] = [
@@ -42,32 +32,26 @@ export const AboutUsIcons = () => {
       iconPath: "/about/Whatsapp.svg",
       src: "/about/Whatsapp-icon.svg",
       alt: "WhatsApp Account icon",
-      qrCode: "/about/whatsapp-qr.png",
+      qrCode: "/about/whatsapp-qr-8615201079455.png",
     },
     {
-      type: "Telegram",
-      iconPath: "/about/telegram.svg",
-      src: "/about/telegram-icon.svg",
-      alt: "Telegram Channel icon",
-      qrCode: "/about/telegram-qr.png",
-    },
-    {
-      type: "Viber",
-      iconPath: "/about/Viber.svg",
-      src: "/about/Viber-icon.svg",
-      alt: "Viber Channel icon",
-      qrCode: "/about/viber-qr.png",
+      type: "WeChat",
+      iconPath: "/schools/wechatChannel.svg",
+      src: "/about/Wechat-icon.svg",
+      alt: "WeChat Account icon",
+      qrCode: "/cities/wechatQR.jpg",
     },
   ];
 
   return (
     <div className="flex space-x-2 lg:space-x-3">
       {socialMedia.map((media, index) => (
-        <div
+        <button
           key={index}
-          onMouseEnter={() => handleMouseEnter(media)}
-       
-          className="cursor-pointer"
+          type="button"
+          onClick={() => handleMediaClick(media)}
+          className="cursor-pointer border-0 bg-transparent p-0"
+          aria-label={`Open ${media.type} contact QR code`}
         >
           <div className="bg-primary-text w-6 h-6 lg:w-9 lg:h-9 border rounded-lg p-1 lg:p-2 flex items-center justify-center">
             <Image
@@ -78,9 +62,9 @@ export const AboutUsIcons = () => {
               alt={media.alt}
             />
           </div>
-        </div>
+        </button>
       ))}
-       <Modal
+      <Modal
         isOpen={isModalOpen}
         backdrop="blur"
         onClose={() => {
@@ -89,10 +73,7 @@ export const AboutUsIcons = () => {
         }}
         className="pointer-events-none"
       >
-        <ModalContent
-          className="p-4 rounded-2xl pointer-events-auto"
-         
-        >
+        <ModalContent className="p-4 rounded-2xl pointer-events-auto">
           <ModalHeader className="text-center justify-center" />
           <ModalBody className="flex flex-col items-center text-center gap-4 mt-2 mb-6">
             {hoveredMedia && (
