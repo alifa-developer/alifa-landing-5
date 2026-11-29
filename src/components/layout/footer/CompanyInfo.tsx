@@ -1,5 +1,6 @@
 import Image from "next/image";
 import React from "react";
+import { ALIFA_CONTACT } from "@/data/alifa-contact";
 
 const CompanyInfo = () => {
   let itemsCSS =
@@ -18,44 +19,53 @@ const CompanyInfo = () => {
             alt="location"
             className="w-5 h-5 md:w-[14px] md:h-[14px] lg:w-5 lg:h-5 mt-1"
           />
-          <p className={itemsCSS}>
-            Taijia Culture (Wanhe Campus) Building 13, Wanhe Culture Silicon
-            Valley, Chaoyang District, Beijing.
-          </p>
+          <p className={itemsCSS}>{ALIFA_CONTACT.address}</p>
         </div>
-        <div className="flex flex-row gap-2 md:gap-1 lg:gap-2 justify-start md:justify-center items-center">
+        <div className="flex flex-row gap-2 md:gap-1 lg:gap-2 justify-start md:justify-center items-start">
           <Image
             src="/footer/Message_alt_fill.svg"
             width={20}
             height={20}
-            alt="location"
-            className="w-5 h-5 md:w-[14px] md:h-[14px] lg:w-5 lg:h-5"
+            alt="email"
+            className="w-5 h-5 md:w-[14px] md:h-[14px] lg:w-5 lg:h-5 mt-1"
           />
-          <a 
-            href="mailto:admissions@alifaedtech.com"
-            className={`${itemsCSS} hover:underline`}
-          >
-            admissions@alifaedtech.com
-          </a>
+          <p className={`${itemsCSS} flex flex-col gap-2 `}>
+            <span>
+              Admissions
+              <br />
+              <a href={`mailto:${ALIFA_CONTACT.admissionsEmail}`}>
+                {ALIFA_CONTACT.admissionsEmail}
+              </a>
+            </span>
+            <span>
+              Schools & Business Partners
+              <br />
+              <a href={`mailto:${ALIFA_CONTACT.businessEmail}`}>
+                {ALIFA_CONTACT.businessEmail}
+              </a>
+            </span>
+          </p>
         </div>
         <div className="flex flex-row gap-2 md:gap-1 lg:gap-2 justify-start md:justify-center items-start">
           <Image
             src="/footer/Call.svg"
             width={20}
             height={20}
-            alt="location"
+            alt="phone"
             className="w-5 h-5 md:w-[14px] md:h-[14px] lg:w-5 lg:h-5 mt-1"
           />
           <p className={`${itemsCSS} flex flex-col gap-2 `}>
             <span>
-              Alifa Education Services <br />
-              (+86) 13522515549
+              WhatsApp
               <br />
+              <a href={ALIFA_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                {ALIFA_CONTACT.whatsapp}
+              </a>
             </span>
             <span>
-              Alifa Business Service
+              WeChat ID
               <br />
-              (+86) 13520720946
+              {ALIFA_CONTACT.wechatId}
             </span>
           </p>
         </div>

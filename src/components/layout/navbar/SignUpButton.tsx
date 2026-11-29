@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import React from "react";
 
 const SignUpButton = () => {
-  const pathname = usePathname();
+  // This site serves web's /landing-page at "/": use that page's white nav style, not the home (black) one.
+  const pathname: string = "/landing-page";
   const isHomePage = pathname === "/" ? "bg-black" : "bg-white";
   return (
     <div className="flex flex-col gap-5 lg:flex-row md:gap-2 lg:gap-3">

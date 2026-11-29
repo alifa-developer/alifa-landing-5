@@ -2,13 +2,6 @@
     background: black;
     color: white;
   }
-  
-  @media (min-width: 768px) {
-    .navbar-black {
-        background: black;
-        color: white;
-    }
-  }
 
 .navbar-white {
     background: #FFFFFF;

@@ -14,7 +14,7 @@ const Logo = () => {
           link="/"
         />
         <p className="text-body-small-mb md:text-body-small-tb lg:text-body-default font-normal text-left  text-grey-2 md:w-full lg:w-[20rem] md:mt-3 lg:mt-0 ">
-          Alifa Edtech Ltd is your trusted partner in exploring international
+          Alifa Edtech is your trusted partner in exploring international
           school choices in China. Our thoughtfully designed support system
           empowers parents to send their children to study in this vibrant
           country confidently. With Alifa, your child will experience

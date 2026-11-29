@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -10,6 +9,7 @@ interface LogoLinkProps {
   alt: string;
   className?: string;
   link: string;
+  priority?: boolean;
 }
 
 const LogoLink: React.FC<LogoLinkProps> = ({
@@ -18,7 +18,8 @@ const LogoLink: React.FC<LogoLinkProps> = ({
   height,
   alt,
   className,
-  link="/",
+  link = "/",
+  priority = false,
 }) => {
   return (
     <Link href={link}>
@@ -28,6 +29,7 @@ const LogoLink: React.FC<LogoLinkProps> = ({
         height={height}
         alt={alt}
         className={className}
+        loading={priority ? "eager" : undefined}
       />
     </Link>
   );

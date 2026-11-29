@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import useDebounce from "../hook/useDebounce";
 import Link from "next/link";
 import config from "@/types/Config";
@@ -27,7 +26,8 @@ const SearchPopup: React.FC<SearchPopupProps> = ({ isOpen, onClose }) => {
   const debouncedSearch = useDebounce(searchTerm, 500);
   const baseUrl = config.apiUrl;
 
-  const pathname = usePathname();
+  // This site serves web's /landing-page at "/": use that page's white nav style, not the home (black) one.
+  const pathname: string = "/landing-page";
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -137,7 +137,7 @@ const SearchPopup: React.FC<SearchPopupProps> = ({ isOpen, onClose }) => {
             ) : (
               searchResults.map((result, index) => (
                 <Link
-                  href={`/${result.type === "CITY" ? "cities" : "schools"}/${
+                  href={`https://alifaedtech.com/${result.type === "CITY" ? "cities" : "schools"}/${
                     result.slug
                   }`}
                   key={index}

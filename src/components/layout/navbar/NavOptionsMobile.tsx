@@ -1,50 +1,28 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import SignUpButton from "./SignUpButton";
 import { User } from "@/types/User";
-import { usePathname } from "next/navigation";
-import { useFormState } from "react-dom";
-import { defaultActionResult, DefaultActionResult } from "@/types/Form";
-import logout from "./actions/LogoutAction";
-import Modal from "@/components/modals/TidyCalModal";
-import { useDisclosure } from "@nextui-org/modal";
 
 interface Props {
   userData: User | null;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isMobileOpen: boolean;
 }
-
-interface Day {
-  date: Date;
-  isCurrentMonth: boolean;
-  isSelected?: boolean;
-}
-
-declare global {
-  interface Window {
-    TidyCal?: any;
-  }
-}
-
+const tidyCalUrl = `https://tidycal.com/publisher`;
 const NavOptionsMobile: React.FC<Props> = ({
   userData,
   setIsOpen,
   isMobileOpen,
 }) => {
-  const pathname = usePathname();
+  // This site serves web's /landing-page at "/": use that page's white nav style, not the home (black) one.
+  const pathname: string = "/landing-page";
   const [isScrolled, setIsScrolled] = useState(false);
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   const bgNav =
     pathname === "/" ? "bg-black text-white" : "bg-white text-black";
   const isHome = pathname === "/" ? "" : "-black";
-  const [error, action] = useFormState<DefaultActionResult, FormData>(
-    logout,
-    defaultActionResult
-  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,70 +35,6 @@ const NavOptionsMobile: React.FC<Props> = ({
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-
-  const bookingDay: Day = {
-    date: new Date(),
-    isCurrentMonth: true,
-  };
-
-  const initializeTidyCal = useCallback(() => {
-    if (window.TidyCal) {
-      const existingEmbeds = document.querySelectorAll(".tidycal-embed");
-      existingEmbeds.forEach((embed) => {
-        embed.innerHTML = "";
-      });
-
-      window.TidyCal.init();
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isModalOpen) {
-      const loadTidyCalScript = () => {
-        return new Promise<void>((resolve) => {
-          if (window.TidyCal) {
-            resolve();
-            return;
-          }
-
-          const script = document.createElement("script");
-          script.src = "https://asset-tidycal.b-cdn.net/js/embed.js";
-          script.async = true;
-          script.id = "tidycal-script";
-          script.onload = () => resolve();
-          document.body.appendChild(script);
-        });
-      };
-
-      loadTidyCalScript().then(() => {
-        setTimeout(initializeTidyCal, 1000);
-      });
-
-      document.body.style.overflow = "hidden";
-
-      return () => {
-        document.body.style.overflow = "unset";
-      };
-    }
-  }, [isModalOpen, initializeTidyCal]);
-
-  const handleDayClick = (day: Day) => {
-    if (!day.isCurrentMonth) return;
-    setSelectedDate(day.date);
-    setIsModalOpen(true);
-  };
-
-  const formatDate = (date: Date): string => {
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
 
   return (
     <div
@@ -140,7 +54,7 @@ const NavOptionsMobile: React.FC<Props> = ({
           <div className={`p-7 ${bgNav}`}>
             <div className={`flex items-center gap-2 mb-4  z-20`}>
               <Image
-                 src={
+                src={
                   userData?.image ||
                   (userData?.relation === "Mother"
                     ? "/navbar/default-user-female.svg"
@@ -220,6 +134,21 @@ const NavOptionsMobile: React.FC<Props> = ({
                 className="flex justify-start gap-3"
               >
                 <Image
+                  src={`/navbar/assessment${isHome}.svg`}
+                  width={20}
+                  height={20}
+                  alt="compare"
+                  className=""
+                />
+                <Link href="https://alifaedtech.com/assessment-form" className="text-lg">
+                  Assessment Form
+                </Link>
+              </button>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="flex justify-start gap-3"
+              >
+                <Image
                   src={`/navbar/changepass${isHome}.svg`}
                   width={20}
                   height={20}
@@ -244,7 +173,10 @@ const NavOptionsMobile: React.FC<Props> = ({
                   onClick={() => setIsOpen(false)}
                   className="flex justify-start"
                 >
-                  <Link href="https://blog.alifaedtech.com/" className="text-lg">
+                  <Link
+                    href="https://blog.alifaedtech.com/"
+                    className="text-lg"
+                  >
                     News & Articles
                   </Link>
                 </button>
@@ -260,13 +192,17 @@ const NavOptionsMobile: React.FC<Props> = ({
                   onClick={() => setIsOpen(false)}
                   className="flex justify-start"
                 >
-                  <Link href="/book-consultation" className="text-lg">
+                  <Link
+                    href={tidyCalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg"
+                  >
                     Book Consultation
                   </Link>
                 </button>
               </div>
             </nav>
-       
           </div>
         ) : (
           <div className={`p-7 ${bgNav} z-20`}>
@@ -296,10 +232,17 @@ const NavOptionsMobile: React.FC<Props> = ({
                 </Link>
               </button>
               <button
-                onClick={() => handleDayClick(bookingDay)}
+                onClick={() => setIsOpen(false)}
                 className="flex justify-start"
               >
-                <div className="text-lg">Book Consultation</div>
+                <Link
+                    href={tidyCalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg"
+                  >
+                  Book Consultation
+                </Link>
               </button>
             </nav>
 
@@ -309,21 +252,6 @@ const NavOptionsMobile: React.FC<Props> = ({
           </div>
         )}
       </div>
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={
-          selectedDate
-            ? `Schedule for ${formatDate(selectedDate)}`
-            : "Schedule Meeting"
-        }
-      >
-        <div
-          className="tidycal-embed w-full h-full"
-          data-path="publisher/standard-minute-meeting"
-          data-default-date={selectedDate?.toISOString().split("T")[0]}
-        />
-      </Modal>
     </div>
   );
 };

@@ -1,17 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import LogoLink from "@/components/LogoLink";
 import NavOptions from "./NavOptions";
 import ProfileDropdown from "./ProfileDropdown";
-import NavOptionsMobile from "./NavOptionsMobile";
 import { User } from "@/types/User";
 import SignUpButton from "./SignUpButton";
 import "./Navbar.css";
-import SearchPopup from "./components/SearchPopup";
+
+const NavOptionsMobile = dynamic(() => import("./NavOptionsMobile"), {
+  ssr: false,
+  loading: () => null,
+});
+
+const SearchPopup = dynamic(() => import("./components/SearchPopup"), {
+  ssr: false,
+  loading: () => null,
+});
 
 interface Props {
   userData: User | null;
@@ -19,7 +26,8 @@ interface Props {
 
 const Navbar = ({ userData }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+  // This site serves web's /landing-page at "/": use that page's white nav style, not the home (black) one.
+  const pathname: string = "/landing-page";
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const isHomePage = pathname === "/" ? "navbar-black" : "navbar-white";
@@ -33,11 +41,11 @@ const Navbar = ({ userData }: Props) => {
       ? "close"
       : "close-black"
     : pathname === "/"
-    ? "menu"
-    : "menu-black";
+      ? "menu"
+      : "menu-black";
 
   return (
-    <nav className={`${isHomePage}`}>
+    <nav className={`navbar-root ${isHomePage}`}>
       <div
         className={`max-w-[1920px] mx-auto px-5 xl:px-20 py-4 flex justify-between items-center ${isAbsolute}`}
       >
@@ -48,19 +56,21 @@ const Navbar = ({ userData }: Props) => {
           alt="Logo"
           className="w-[154px] h-5 md:w-[197px] md:h-[26px] lg:w-[236px] lg:h-8"
           link="/"
+          priority
         />
 
         <NavOptions />
 
         <div className="hidden lg:flex gap-7 items-center">
-          {/* <Image
+          {/* <WeglotLanguageSwitcher isDark={pathname === "/"} /> */}
+          <Image
             src={`/navbar/${isHomeForSearch}.svg`}
             width={20}
             height={20}
             alt="Search Icon"
             className="w-5 h-5 cursor-pointer"
             onClick={() => setIsSearchOpen(true)}
-          /> */}
+          />
           {userData ? (
             <ProfileDropdown
               labelColor={
@@ -77,15 +87,16 @@ const Navbar = ({ userData }: Props) => {
           )}
         </div>
 
-        <div className="lg:hidden flex items-center gap-5">
-          {/* <Image
+        <div className="lg:hidden flex items-center gap-3">
+          {/* <WeglotLanguageSwitcher isDark={pathname === "/"} /> */}
+          <Image
             src={`/navbar/${isHomeForSearch}.svg`}
             width={24}
             height={24}
             alt="Search Icon"
             className="w-5 h-4 lg:w-6 lg:h-6"
             onClick={() => setIsSearchOpen(true)}
-          /> */}
+          />
           <button onClick={() => setIsOpen(!isOpen)}>
             <Image
               src={`/navbar/${isHomeForMenu}.svg`}
@@ -104,13 +115,15 @@ const Navbar = ({ userData }: Props) => {
           isMobileOpen={isOpen}
         />
       )}
-      <SearchPopup
-        isOpen={isSearchOpen}
-        onClose={() => {
-          setIsSearchOpen(false);
-          setIsOpen(false);
-        }}
-      />
+      {isSearchOpen ? (
+        <SearchPopup
+          isOpen={isSearchOpen}
+          onClose={() => {
+            setIsSearchOpen(false);
+            setIsOpen(false);
+          }}
+        />
+      ) : null}
     </nav>
   );
 };

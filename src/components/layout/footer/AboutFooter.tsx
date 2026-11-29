@@ -1,32 +1,9 @@
 "use client";
-import Modal from "@/components/modals/TidyCalModal";
-import config from "@/types/Config";
+
 import Link from "next/link";
-import React, { useEffect, useState, useCallback } from "react";
-
-interface Day {
-  date: Date;
-  isCurrentMonth: boolean;
-  isSelected?: boolean;
-}
-
 
 const AboutFooter = () => {
-
-  const bookingDay: Day = {
-    date: new Date(),
-    isCurrentMonth: true,
-  };
-
-  const handleDayClick = (day: Day) => {
-    if (!day.isCurrentMonth) return;
-
-    // const selectedDate = day.date.toISOString().split("T")[0];
-    // const tidyCalPath = config.tidyCalPath || "publisher/standard-minute-meeting";
-    const tidyCalUrl = `https://tidycal.com/publisher`;
-    window.open(tidyCalUrl, "_blank");
-  };
-
+  const tidyCalUrl = `https://tidycal.com/publisher`;
 
   const itemsCSS =
     "text-grey-2 font-normal text-body-default-mb md:text-body-default-tb lg:text-body-default text-left transition-all duration-200 ease-in-out hover:text-orange active:text-orange-2";
@@ -47,15 +24,19 @@ const AboutFooter = () => {
           <Link href="https://alifaedtech.com/schools" className={itemsCSS}>
             All Schools
           </Link>
-          <button
-            onClick={() => handleDayClick(bookingDay)}
+          {/* <Link href="/vocational-schools" className={itemsCSS}>
+            Vocational Schools
+          </Link> */}
+           <Link
+            href={tidyCalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className={itemsCSS}
           >
             Book Consultation
-          </button>
+          </Link>
         </div>
       </section>
-
     </div>
   );
 };

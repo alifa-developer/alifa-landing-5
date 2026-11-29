@@ -13,8 +13,8 @@ const OtherLinks = () => {
           <Link href="https://alifaedtech.com/guardianship" className={itemsCSS}>
             Guardianship Program
           </Link>
-          <Link href="https://alifaedtech.com/exchange-program" className={itemsCSS}>
-            Academic Exchange Program
+          <Link href="https://alifaedtech.com/study-tour" className={itemsCSS}>
+            Study Tour | Exchange Program
           </Link>
         </div>
       </div>
