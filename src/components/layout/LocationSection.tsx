@@ -2,6 +2,7 @@ import { MapComponent } from "@/components/layout/MapComponent";
 import Image from "next/image";
 import React from "react";
 import { AboutUsIcons } from "../../app/about/components/AboutUsIcons";
+import { ALIFA_CONTACT } from "@/data/alifa-contact";
 
 type SocialMediaItem = {
   type: string;
@@ -26,21 +27,36 @@ const LocationSection = () => {
               alt="location"
               className="md:mt-2 w-6 h-6"
             />
-            <h1 className="font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3">
-              Taijia Culture (Wanhe Campus) Building 13, Wanhe Culture Silicon
-              Valley, Chaoyang District, Beijing.
-            </h1>
-          </div>
-          <div className="flex items-center gap-2">
-            <Image src="/about/Mail.svg" height={20} width={20} alt="mail" />
-            <a 
-              href="mailto:admissions@alifaedtech.com"
-              className="font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3 hover:underline"
-            >
-              admissions@alifaedtech.com
-            </a>
+            <p className="font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3">
+              {ALIFA_CONTACT.address}
+            </p>
           </div>
           <div className="flex items-start gap-2">
+            <Image
+              src="/about/Mail.svg"
+              height={20}
+              width={20}
+              alt="mail"
+              className="mt-1"
+            />
+            <p className={`flex flex-col gap-2 font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3`}>
+              <span>
+                Admissions
+                <br />
+                <a href={`mailto:${ALIFA_CONTACT.admissionsEmail}`}>
+                  {ALIFA_CONTACT.admissionsEmail}
+                </a>
+              </span>
+              <span>
+                Schools and business partners
+                <br />
+                <a href={`mailto:${ALIFA_CONTACT.businessEmail}`}>
+                  {ALIFA_CONTACT.businessEmail}
+                </a>
+              </span>
+            </p>
+          </div>
+          {/* <div className="flex items-start gap-2">
             <Image
               src="/about/Call.svg"
               height={20}
@@ -48,26 +64,26 @@ const LocationSection = () => {
               alt="call"
               className="mt-1"
             />
-            <h1
-              className={`flex flex-col gap-2 font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3`}
-            >
+            <p className={`flex flex-col gap-2 font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-heading-3`}>
               <span>
-                Alifa Education Services <br />
-                (+86) 13522515549
+                WhatsApp
                 <br />
+                <a href={ALIFA_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  {ALIFA_CONTACT.whatsapp}
+                </a>
               </span>
               <span>
-                Alifa Business Service
+                WeChat ID
                 <br />
-                (+86) 13520720946
+                {ALIFA_CONTACT.wechatId}
               </span>
-            </h1>
-          </div>
+            </p>
+          </div> */}
         </div>
         <div className="flex flex-col  max-md:items-center gap-2 xl:gap-5">
-          <h2 className="font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-body-big">
+          <span className="font-normal 2xl:font-medium text-body-default-mb md:text-body-default-tb 2xl:text-body-big">
             Contact us on Messenger(s):
-          </h2>
+          </span>
 
           <AboutUsIcons />
         </div>

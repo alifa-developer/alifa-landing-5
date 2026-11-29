@@ -1,0 +1,41 @@
+.faq-content p,
+.faq-content ul,
+.faq-content ol {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.faq-content h3 {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.faq-content ul,
+.faq-content ol {
+  list-style: initial;
+  margin-left: 1.5rem;
+  padding-left: 1rem;
+}
+
+.faq-content ul {
+  list-style-type: disc;
+}
+
+.faq-content ol {
+  list-style-type: decimal;
+}
+
+@media (min-width: 1024px) {
+  .faq-content p,
+  .faq-content ul,
+  .faq-content ol {
+    font-size: 19px;
+  }
+  .faq-content h3 {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+}
+.faq-content a {
+  color: orange;
+  text-decoration: underline;
+}

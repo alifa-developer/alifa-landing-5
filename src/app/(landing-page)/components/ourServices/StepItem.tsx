@@ -39,7 +39,7 @@ const StepItem: React.FC<StepItemProps> = ({
         </div>
 
         <div className="flex flex-col gap-2 md:gap-1 lg:gap-2">
-          <h1
+          <h3
             className={`tracking-[0.3px] transition-all duration-700 ease-in-out text-heading-3-mb md:text-heading-3-tb font-medium ${
               isActive
                 ? "text-dark-brown-1 lg:text-heading-2"
@@ -47,7 +47,7 @@ const StepItem: React.FC<StepItemProps> = ({
             }`}
           >
             {step.title}
-          </h1>
+          </h3>
           <div
             className={`overflow-hidden transition-[max-height] duration-500 ease-in-out ${
               isActive ? "max-h-[400px]" : "max-h-0"

@@ -13,7 +13,7 @@ const ExpertTeam = ({experts}:ExpertTeamProps) => {
   <div className="bg-grey-6 py-20 px-4 sm:px-8 lg:px-20 2xl:px-[300px]">
       {/* Header */}
       <div className="max-w-[1920px] mx-auto flex flex-row justify-between items-center gap-4">
-        <h1 className="text-heading-1-mb lg:text-heading-1 font-medium">Expert Team</h1>
+        <h2 className="text-heading-1-mb lg:text-heading-1 font-medium">Expert Team</h2>
         <MasterButton
           text="View Full Team"
           variant="orange"

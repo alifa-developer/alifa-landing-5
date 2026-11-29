@@ -8,9 +8,9 @@ const OurServices = () => {
     const [activeStep, setActiveStep] = useState(0);
   return (
     <section className="max-w-[1920px] mx-auto px-6 md:px-[50px] py-8 lg:px-6 xl:px-20 3xl:px-2xl md:py-[50px] lg:py-20">
-      <h1 className="text-left lg:text-center text-heading-1-mb md:text-heading-1-tb lg:text-heading-1 font-medium text-black mb-6 md:mb-4 lg:mb-10">
+      <h2 className="text-left lg:text-center text-heading-1-mb md:text-heading-1-tb lg:text-heading-1 font-medium text-black mb-6 md:mb-4 lg:mb-10">
         Our Services
-      </h1>
+      </h2>
       <div className="flex flex-col md:flex-row-reverse gap-10 md:gap-4 lg:gap-10 items-center justify-between h-[816px] md:h-[500px] lg:h-[700px]">
         <div className="relative w-full h-[344px] md:min-w-[344px] lg:w-[479px] lg:h-[504px] overflow-hidden rounded-2xl lg:rounded-[32px]">
           <Image

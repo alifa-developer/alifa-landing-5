@@ -16,9 +16,9 @@ const VideoSectionMobile = ({ url }:VideoSectionMobileProps) => {
   return (
     <div>
       <div className="px-4 py-6 text-black bg-white w-full flex md:hidden flex-col gap-4 items-start">
-        <h2 className="font-medium text-heading-2-mb md:text-heading-3-tb lg:text-heading-3 text-left">
+        <p className="font-medium text-heading-2-mb md:text-heading-3-tb lg:text-heading-3 text-left">
           Who we are?
-        </h2>
+        </p>
 
         <div className="w-full aspect-video overflow-hidden">
           <iframe
