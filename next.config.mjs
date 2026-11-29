@@ -2,6 +2,8 @@ import {withSentryConfig} from "@sentry/nextjs";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Vercel Hobby image-optimization quota runs out (HTTP 402, broken images): serve images as they are.
+    unoptimized: true,
     domains: [
       "alifa-development.s3.ap-southeast-1.amazonaws.com",
       "lh3.googleusercontent.com",
