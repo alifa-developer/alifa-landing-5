@@ -22,34 +22,34 @@ export interface AuthCode {
   authorization_code: string;
 }
 
-export const startOtpJourney = (
+export const startOtpJourney = async (
   data: Omit<OTPData, "pageTitle" | "redirectToURL" | "redirectBackURL">
 ) => {
-  cookies().set("otp_data", JSON.stringify(data));
+  (await cookies()).set("otp_data", JSON.stringify(data));
 
   redirect("/auth/otp");
 };
 
-export const setWhatsAppOtpJourney = (data: useWhatsAppOTPData) => {
-  cookies().set("whatsAppOtp_data", JSON.stringify(data));
+export const setWhatsAppOtpJourney = async (data: useWhatsAppOTPData) => {
+  (await cookies()).set("whatsAppOtp_data", JSON.stringify(data));
 };
 
-export const updateRetry = (retryAfter: number) => {
-  let data: OTPData = JSON.parse(cookies().get("otp_data")?.value!);
+export const updateRetry = async (retryAfter: number) => {
+  let data: OTPData = JSON.parse((await cookies()).get("otp_data")?.value!);
   data.retryAfter = retryAfter;
-  cookies().set("otp_data", JSON.stringify(data));
+  (await cookies()).set("otp_data", JSON.stringify(data));
 };
 
-export const updateWhatsAppRetry = (retryAfter: number) => {
+export const updateWhatsAppRetry = async (retryAfter: number) => {
   let data: useWhatsAppOTPData = JSON.parse(
-    cookies().get("whatsAppOtp_data")?.value!
+    (await cookies()).get("whatsAppOtp_data")?.value!
   );
   data.retryAfter = retryAfter;
-  cookies().set("whatsAppOtp_data", JSON.stringify(data));
+  (await cookies()).set("whatsAppOtp_data", JSON.stringify(data));
 };
 
-export const getOtpData = (): Required<OTPData> => {
-  let data: OTPData = JSON.parse(cookies().get("otp_data")?.value!);
+export const getOtpData = async (): Promise<Required<OTPData>> => {
+  let data: OTPData = JSON.parse((await cookies()).get("otp_data")?.value!);
 
   return {
     ...data,
@@ -63,8 +63,8 @@ export const getOtpData = (): Required<OTPData> => {
   };
 };
 
-export const getWhatsAppOtpData = (): useWhatsAppOTPData |null=> {
-  const cookieValue = cookies().get("whatsAppOtp_data")?.value;
+export const getWhatsAppOtpData = async (): Promise<useWhatsAppOTPData | null> => {
+  const cookieValue = (await cookies()).get("whatsAppOtp_data")?.value;
   if (!cookieValue) {
     return null;
   }
@@ -79,23 +79,23 @@ export const getWhatsAppOtpData = (): useWhatsAppOTPData |null=> {
 
 
 
-export const redirectAfterValidation = (authCode: AuthCode) => {
-  let data = getOtpData();
+export const redirectAfterValidation = async (authCode: AuthCode) => {
+  let data = await getOtpData();
   // cookies().delete("otp_data");
-  cookies().set("otp_authorization_code", authCode.authorization_code);
+  (await cookies()).set("otp_authorization_code", authCode.authorization_code);
   redirect(data.redirectToURL);
 };
 
-export const getAuthCode = (): string => {
-  return cookies().get("otp_authorization_code")?.value!;
+export const getAuthCode = async (): Promise<string> => {
+  return (await cookies()).get("otp_authorization_code")?.value!;
 };
 
-export const deleteAuthCode = () => {
-  cookies().delete("otp_data");
-  cookies().delete("otp_authorization_code");
+export const deleteAuthCode = async () => {
+  (await cookies()).delete("otp_data");
+  (await cookies()).delete("otp_authorization_code");
 };
 
-export const deleteWhatsAppCredentials = () => {
-  cookies().delete("whatsAppOtp_data");
+export const deleteWhatsAppCredentials = async () => {
+  (await cookies()).delete("whatsAppOtp_data");
 };
 

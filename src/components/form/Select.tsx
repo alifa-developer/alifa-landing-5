@@ -1,6 +1,6 @@
 "use client";
 import { useState, useMemo } from "react";
-import { Select as NextSelect, SelectItem } from "@nextui-org/react";
+import { Select as NextSelect, SelectItem } from "@heroui/react";
 import Image from "next/image";
 import classNames from "classnames";
 import "./select.css";
@@ -114,7 +114,7 @@ const Select = <T extends string | string[]>({
           </SelectItem>
         ) : (
           options.map((item) => (
-            <SelectItem key={item.id} value={item.id}>
+            <SelectItem key={item.id}>
               {item.name}
             </SelectItem>
           ))

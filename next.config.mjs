@@ -4,21 +4,26 @@ const nextConfig = {
   images: {
     // Vercel Hobby image-optimization quota runs out (HTTP 402, broken images): serve images as they are.
     unoptimized: true,
-    domains: [
-      "alifa-development.s3.ap-southeast-1.amazonaws.com",
-      "lh3.googleusercontent.com",
-      "static.vecteezy.com",
-      "platform-lookaside.fbsbx.com",
-      "images.app.goo.gl",
-      "img.youtube.com",
-      "international-school-in-china-information-hub.ghost.io",
-      "static.ghost.org",
-      "yt3.ggpht.com",
-      "alifa-production.s3.ap-southeast-1.amazonaws.com",
-      "alifaedtech.com",
-      "blog.alifaedtech.com"
+    remotePatterns: [
+      { protocol: "https", hostname: "alifa-development.s3.ap-southeast-1.amazonaws.com", pathname: "/**" },
+      { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/**" },
+      { protocol: "https", hostname: "static.vecteezy.com", pathname: "/**" },
+      { protocol: "https", hostname: "platform-lookaside.fbsbx.com", pathname: "/**" },
+      { protocol: "https", hostname: "images.app.goo.gl", pathname: "/**" },
+      { protocol: "https", hostname: "img.youtube.com", pathname: "/**" },
+      { protocol: "https", hostname: "international-school-in-china-information-hub.ghost.io", pathname: "/**" },
+      { protocol: "https", hostname: "static.ghost.org", pathname: "/**" },
+      { protocol: "https", hostname: "yt3.ggpht.com", pathname: "/**" },
+      { protocol: "https", hostname: "alifa-production.s3.ap-southeast-1.amazonaws.com", pathname: "/**" },
+      { protocol: "https", hostname: "alifaedtech.com", pathname: "/**" },
+      { protocol: "https", hostname: "blog.alifaedtech.com", pathname: "/**" },
     ],
   },
+
+  // Next 15.2+ streams generateMetadata() output into <body> for non-bot user
+  // agents; Next 14 always rendered it inside <head>. Matching every UA keeps
+  // <title>/description/robots in <head>.
+  htmlLimitedBots: /.*/,
 
   output: "standalone",
   logging: {
@@ -26,11 +31,9 @@ const nextConfig = {
       fullUrl: true,
     },
   },
-
-  swcMinify: true,
 };
 
-export default withSentryConfig(nextConfig, {
+const sentryNextConfig = withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 
@@ -62,3 +65,10 @@ export default withSentryConfig(nextConfig, {
   // https://vercel.com/docs/cron-jobs
   automaticVercelMonitors: true,
 });
+
+// Sentry adds experimental.clientTraceMetadata on Next >= 14.3, which injects
+// <meta name="sentry-trace"> / <meta name="baggage"> into every page. Next 14.2
+// never got them; keep the rendered <head> identical.
+delete sentryNextConfig.experimental?.clientTraceMetadata;
+
+export default sentryNextConfig;

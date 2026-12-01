@@ -21,20 +21,20 @@ interface AuthCode {
 
 const loggedUserCookie = {
   cookieKey: "logged_id",
-  set: (user: LoggedUser) => {
-    cookies().set(loggedUserCookie.cookieKey, JSON.stringify(user), {
+  set: async (user: LoggedUser) => {
+    (await cookies()).set(loggedUserCookie.cookieKey, JSON.stringify(user), {
       // httpOnly: true,
       // secure: true,
       // sameSite: "strict",
     });
   },
-  get: () => {
-    const user = cookies().get(loggedUserCookie.cookieKey)?.value;
+  get: async () => {
+    const user = (await cookies()).get(loggedUserCookie.cookieKey)?.value;
     if (!user) return undefined;
     return JSON.parse(user) as LoggedUser;
   },
-  has: () => {
-    return cookies().has(loggedUserCookie.cookieKey);
+  has: async () => {
+    return (await cookies()).has(loggedUserCookie.cookieKey);
   },
   remove: async () => {
     const cookie = await cookies();
@@ -108,7 +108,7 @@ export class TokenManager {
   }
 
   public static async hasValid() {
-    if (!loggedUserCookie.has()) return false;
+    if (!(await loggedUserCookie.has())) return false;
 
     const tokens = await TokenManager.get();
     if (!tokens) return false;
@@ -122,7 +122,7 @@ export class TokenManager {
   }
 
   private static async get() {
-    const user = loggedUserCookie.get();
+    const user = await loggedUserCookie.get();
     if (!user) return undefined;
     return tokenStore.find(user);
   }
@@ -150,12 +150,12 @@ export class TokenManager {
 
   public static async set(tokens: TokensWithId) {
     // const type = TokenManager.getTokenUserType(tokens.accessToken);
-    loggedUserCookie.set({ id: tokens.id });
+    await loggedUserCookie.set({ id: tokens.id });
     await tokenStore.save(tokens);
   }
 
   private static async removeTokens() {
-    const removeUser = loggedUserCookie.get();
+    const removeUser = await loggedUserCookie.get();
     if (!removeUser) return undefined;
     await tokenStore.delete(removeUser);
   }

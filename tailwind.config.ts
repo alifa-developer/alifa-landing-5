@@ -1,4 +1,4 @@
-import { nextui } from "@nextui-org/theme";
+import { heroui } from "@heroui/theme";
 import type { Config } from "tailwindcss";
 
 const config = {
@@ -8,7 +8,7 @@ const config = {
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
     "./src/**/*.{ts,tsx}",
-    "./node_modules/@nextui-org/theme/dist/components/(calendar|dropdown|modal|button|ripple|spinner|menu|divider|popover).js",
+    "./node_modules/@heroui/theme/dist/components/(calendar|dropdown|modal|button|ripple|spinner|menu|divider|popover).js",
   ],
   prefix: "",
   theme: {
@@ -254,7 +254,7 @@ const config = {
     },
   },
   plugins: [
-    nextui({
+    heroui({
       themes: {
         light: {
           extend: "light",

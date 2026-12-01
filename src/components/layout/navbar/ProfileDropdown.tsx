@@ -1,13 +1,12 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useActionState, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { profileDropdowns } from "./profile-dropdown-data";
 import DropdownItem from "./DropdownItem";
 import { User } from "@/types/User";
-import { useFormState } from "react-dom";
 import { defaultActionResult, DefaultActionResult } from "@/types/Form";
 import logout from "./actions/LogoutAction";
 import { usePathname } from "next/navigation";
-import { useDisclosure } from "@nextui-org/react";
+import { useDisclosure } from "@heroui/react";
 import classNames from "classnames";
 
 interface ProfileDropdownProps {
@@ -38,7 +37,7 @@ const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
     closeMobileMenu();
   };
 
-  const [{ error }, action] = useFormState<DefaultActionResult, FormData>(
+  const [{ error }, action] = useActionState<DefaultActionResult, FormData>(
     logout,
     defaultActionResult
   );

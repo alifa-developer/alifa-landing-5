@@ -44,7 +44,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className="scroll-smooth" lang="en">
+    <html
+      className="scroll-smooth"
+      lang="en"
+      // Next 16 skips the instant scroll-to-top on route change for smooth-scrolling pages unless this is set (Next 14 behaviour).
+      data-scroll-behavior="smooth"
+    >
       <body className={alibaba.className}>
         <Toaster richColors position="top-right" />
         <NextTopLoader color="#FF6500" showSpinner={false} />
